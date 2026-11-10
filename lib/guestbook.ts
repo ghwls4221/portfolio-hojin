@@ -36,3 +36,9 @@ export async function createGuestbookEntry(input: { name: string; message: strin
   const doc = await GuestbookModel.create(input);
   return toEntry(doc);
 }
+
+// 관리자 전용 — 스팸 등을 지울 때 씁니다. 권한 확인은 Server Action에서 합니다.
+export async function deleteGuestbookEntry(id: string) {
+  await connectDB();
+  await GuestbookModel.deleteOne({ _id: id });
+}

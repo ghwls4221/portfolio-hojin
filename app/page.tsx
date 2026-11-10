@@ -1,6 +1,8 @@
 import { ProjectCard } from "@/components/ProjectCard";
-import { profile } from "@/data/profile";
+import { Timeline } from "@/components/Timeline";
+import { getProfile } from "@/lib/profile";
 import { getProjects, type ProjectCategory } from "@/lib/projects";
+import { getActivities } from "@/lib/activities";
 import { GRADIENT_TEXT, tagColor } from "@/lib/colors";
 
 // 요청마다 DB에서 최신 목록을 읽도록 동적 렌더링으로 지정합니다.
@@ -15,7 +17,8 @@ const SECTIONS: { category: ProjectCategory; title: string }[] = [
 
 // Server Component — useEffect/fetch 없이 await로 DB를 바로 조회합니다.
 export default async function Home() {
-  const projects = await getProjects();
+  // 프로필·프로젝트·활동 기록 모두 DB에서 읽습니다 — 관리자 페이지에서 고치면 바로 반영돼요.
+  const [profile, projects, activities] = await Promise.all([getProfile(), getProjects(), getActivities()]);
 
   return (
     <main className="flex w-full flex-col">
@@ -131,6 +134,18 @@ export default async function Home() {
           })}
         </div>
       </section>
+
+      {/* 활동 기록 — 관리자 페이지에서 쌓아 가는 타임라인 */}
+      {activities.length > 0 && (
+        <section id="timeline" className="scroll-mt-12 px-6 pb-24">
+          <div className="mx-auto flex max-w-3xl flex-col gap-8">
+            <h2 className={`text-center text-4xl font-semibold tracking-tight sm:text-5xl ${GRADIENT_TEXT}`}>
+              기록
+            </h2>
+            <Timeline activities={activities} />
+          </div>
+        </section>
+      )}
     </main>
   );
 }

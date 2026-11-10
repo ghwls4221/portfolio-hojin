@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { profile } from "@/data/profile";
+import { getProfile } from "@/lib/profile";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: `${profile.name} — 포트폴리오`,
-  description: "Next.js + MongoDB로 만든 개인 포트폴리오",
-};
+// 브라우저 탭 제목도 관리자 페이지에서 바꾼 이름을 따라갑니다.
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfile();
+  return {
+    title: `${profile.name} — 포트폴리오`,
+    description: profile.intro || "Next.js + MongoDB로 만든 개인 포트폴리오",
+  };
+}
 
 // 서체는 globals.css의 시스템 서체 스택(--font-sans)을 씁니다.
 export default function RootLayout({ children }: { children: ReactNode }) {

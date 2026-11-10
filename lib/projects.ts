@@ -16,6 +16,7 @@ export type Project = {
   deployUrl: string;
   image: string;
   links: ProjectLink[];
+  order: number;
 };
 
 export type ProjectLink = { label: string; url: string };
@@ -36,6 +37,7 @@ function toProject(doc: ProjectDocLike): Project {
     image: doc.image ?? "",
     // Mongoose 하위 문서를 Client로 넘길 수 있는 평범한 객체로 변환
     links: (doc.links ?? []).map((l) => ({ label: l.label, url: l.url })),
+    order: doc.order ?? 0,
   };
 }
 
@@ -52,4 +54,32 @@ export async function getProjects(): Promise<Project[]> {
   await seedIfEmpty();
   const docs = await ProjectModel.find().sort({ order: 1 }).lean();
   return docs.map((doc) => toProject(doc as unknown as ProjectDocLike));
+}
+
+export type ProjectInput = Omit<Project, "id">;
+
+export async function getProject(id: string): Promise<Project | null> {
+  await connectDB();
+  try {
+    const doc = await ProjectModel.findById(id).lean();
+    return doc ? toProject(doc as unknown as ProjectDocLike) : null;
+  } catch {
+    return null;
+  }
+}
+
+// 아래 함수들은 관리자만 호출해야 합니다 — 권한 확인은 Server Action에서 합니다.
+export async function createProject(input: ProjectInput) {
+  await connectDB();
+  await ProjectModel.create(input);
+}
+
+export async function updateProject(id: string, input: ProjectInput) {
+  await connectDB();
+  await ProjectModel.updateOne({ _id: id }, { $set: input }, { runValidators: true });
+}
+
+export async function deleteProject(id: string) {
+  await connectDB();
+  await ProjectModel.deleteOne({ _id: id });
 }
