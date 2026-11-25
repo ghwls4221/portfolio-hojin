@@ -21,6 +21,9 @@ export async function SiteHeader() {
           <Link href="/#projects" className="shrink-0 transition-colors hover:text-ink">
             프로젝트
           </Link>
+          <Link href="/study" className="shrink-0 transition-colors hover:text-ink">
+            공부
+          </Link>
           <Link href="/#timeline" className="shrink-0 transition-colors hover:text-ink">
             기록
           </Link>

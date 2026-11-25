@@ -3,6 +3,8 @@ import { Timeline } from "@/components/Timeline";
 import { getProfile } from "@/lib/profile";
 import { getProjects, type ProjectCategory } from "@/lib/projects";
 import { getActivities } from "@/lib/activities";
+import { getStudyNotes } from "@/lib/study";
+import Link from "next/link";
 import { GRADIENT_TEXT, tagColor } from "@/lib/colors";
 
 // 요청마다 DB에서 최신 목록을 읽도록 동적 렌더링으로 지정합니다.
@@ -18,7 +20,12 @@ const SECTIONS: { category: ProjectCategory; title: string }[] = [
 // Server Component — useEffect/fetch 없이 await로 DB를 바로 조회합니다.
 export default async function Home() {
   // 프로필·프로젝트·활동 기록 모두 DB에서 읽습니다 — 관리자 페이지에서 고치면 바로 반영돼요.
-  const [profile, projects, activities] = await Promise.all([getProfile(), getProjects(), getActivities()]);
+  const [profile, projects, activities, notes] = await Promise.all([
+    getProfile(),
+    getProjects(),
+    getActivities(),
+    getStudyNotes({ limit: 3 }),
+  ]);
 
   return (
     <main className="flex w-full flex-col">
@@ -134,6 +141,38 @@ export default async function Home() {
           })}
         </div>
       </section>
+
+      {/* 최근 공부 기록 — 최신 3개만, 전체는 /study */}
+      {notes.length > 0 && (
+        <section id="study" className="scroll-mt-12 px-6 pb-20">
+          <div className="mx-auto flex max-w-5xl flex-col gap-8">
+            <h2 className={`text-center text-4xl font-semibold tracking-tight sm:text-5xl ${GRADIENT_TEXT}`}>
+              공부 기록
+            </h2>
+            <div className="grid gap-4 md:grid-cols-3">
+              {notes.map((n) => (
+                <Link
+                  key={n.id}
+                  href={`/study/${n.id}`}
+                  className="group flex flex-col gap-2 rounded-[24px] bg-card p-6 shadow-[0_2px_24px_rgba(0,0,0,0.06)] transition-transform hover:-translate-y-0.5"
+                >
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="tabular-nums text-mute">{n.date}</span>
+                    <span className="rounded-full bg-violet-100 px-2.5 py-0.5 font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                      {n.subject}
+                    </span>
+                  </div>
+                  <p className="font-semibold leading-snug text-ink group-hover:text-link">{n.title}</p>
+                  {n.summary && <p className="line-clamp-2 text-sm leading-6 text-mute">{n.summary}</p>}
+                </Link>
+              ))}
+            </div>
+            <Link href="/study" className="text-center text-lg text-link hover:underline">
+              공부 기록 전체 보기 ›
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* 활동 기록 — 관리자 페이지에서 쌓아 가는 타임라인 */}
       {activities.length > 0 && (

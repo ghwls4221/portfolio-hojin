@@ -9,6 +9,7 @@ const MENU = [
   { href: "/admin", label: "대시보드" },
   { href: "/admin/profile", label: "프로필" },
   { href: "/admin/projects", label: "프로젝트" },
+  { href: "/admin/study", label: "공부 기록" },
   { href: "/admin/activities", label: "활동 기록" },
   { href: "/admin/guestbook", label: "방명록" },
 ];

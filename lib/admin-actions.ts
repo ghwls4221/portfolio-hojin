@@ -10,6 +10,7 @@ import { updateProfile, type Profile } from "@/lib/profile";
 import { createProject, updateProject, deleteProject, type ProjectInput, type ProjectCategory } from "@/lib/projects";
 import { createActivity, updateActivity, deleteActivity, type ActivityInput } from "@/lib/activities";
 import { deleteGuestbookEntry } from "@/lib/guestbook";
+import { createStudyNote, updateStudyNote, deleteStudyNote, type StudyNoteInput } from "@/lib/study";
 import { ACTIVITY_CATEGORIES } from "@/models/Activity";
 
 // ---------- 입력값 정리 도우미 ----------
@@ -157,6 +158,46 @@ export async function deleteActivityAction(formData: FormData) {
   if (id) await deleteActivity(id);
   refreshPublicPages();
   redirect("/admin/activities");
+}
+
+// ---------- 공부 기록 ----------
+
+export async function saveStudyAction(formData: FormData) {
+  await requireAdmin();
+
+  const id = text(formData, "id", 50);
+  const date = text(formData, "date", 10);
+  const title = text(formData, "title", 100);
+  const subject = text(formData, "subject", 30);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !title || !subject) {
+    throw new Error("날짜, 과목, 제목은 꼭 입력해주세요.");
+  }
+
+  const input: StudyNoteInput = {
+    date,
+    title,
+    subject,
+    summary: text(formData, "summary", 200),
+    content: String(formData.get("content") ?? "").slice(0, 20000),
+    tags: [...new Set(lines(formData, "tags", 10, 30).map((t) => t.replace(/^#/, "")))].filter(Boolean),
+    link: safeUrl(text(formData, "link", 300)),
+    isPublic: formData.get("isPublic") === "on",
+  };
+
+  if (id) await updateStudyNote(id, input);
+  else await createStudyNote(input);
+
+  revalidatePath("/study", "layout");
+  refreshPublicPages();
+  redirect("/admin/study");
+}
+
+export async function deleteStudyAction(formData: FormData) {
+  await requireAdmin();
+  const id = text(formData, "id", 50);
+  if (id) await deleteStudyNote(id);
+  refreshPublicPages();
+  redirect("/admin/study");
 }
 
 // ---------- 방명록 ----------
