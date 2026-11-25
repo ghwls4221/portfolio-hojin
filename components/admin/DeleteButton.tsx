@@ -12,7 +12,7 @@ export function DeleteButton({ label = "삭제" }: { label?: string }) {
       onClick={(e) => {
         if (!window.confirm("정말 삭제할까요? 되돌릴 수 없어요.")) e.preventDefault();
       }}
-      className="rounded-full px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-500/10"
+      className="rounded-md px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-500/10"
     >
       {pending ? "삭제 중..." : label}
     </button>

@@ -7,7 +7,7 @@ export default function NewProjectPage() {
       <Link href="/admin/projects" className="text-sm text-link hover:underline">
         ‹ 프로젝트 목록
       </Link>
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">새 프로젝트</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-ink">새 프로젝트</h1>
       <ProjectForm />
     </div>
   );

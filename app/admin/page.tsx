@@ -23,7 +23,7 @@ export default async function AdminHome() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">대시보드</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-ink">대시보드</h1>
       <div className="grid gap-4 sm:grid-cols-2">
         {cards.map((c) => (
           <Link key={c.href} href={c.href} className="group">

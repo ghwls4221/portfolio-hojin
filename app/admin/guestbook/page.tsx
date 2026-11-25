@@ -7,8 +7,8 @@ export default async function AdminGuestbookPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">방명록 관리</h1>
-      <ul className="flex flex-col overflow-hidden rounded-[24px] bg-card shadow-[0_2px_24px_rgba(0,0,0,0.06)]">
+      <h1 className="text-3xl font-bold tracking-tight text-ink">방명록 관리</h1>
+      <ul className="flex flex-col overflow-hidden rounded-lg border border-hairline bg-card">
         {entries.length === 0 && <li className="px-6 py-8 text-center text-sm text-mute">아직 방명록이 없어요.</li>}
         {entries.map((e) => (
           <li key={e.id} className="flex items-start gap-4 border-b border-hairline/50 px-6 py-4 last:border-b-0">

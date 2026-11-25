@@ -9,9 +9,9 @@ export default async function AdminActivitiesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink">활동 기록</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-ink">활동 기록</h1>
       <ActivityForm />
-      <ul className="flex flex-col overflow-hidden rounded-[24px] bg-card shadow-[0_2px_24px_rgba(0,0,0,0.06)]">
+      <ul className="flex flex-col overflow-hidden rounded-lg border border-hairline bg-card">
         {activities.length === 0 && <li className="px-6 py-8 text-center text-sm text-mute">아직 기록이 없어요.</li>}
         {activities.map((a) => (
           <li key={a.id} className="flex items-center gap-4 border-b border-hairline/50 px-6 py-4 last:border-b-0">
@@ -20,7 +20,7 @@ export default async function AdminActivitiesPage() {
               <p className="truncate font-medium text-ink">{a.title}</p>
               <p className="text-xs text-mute">{a.category}</p>
             </div>
-            <Link href={`/admin/activities/${a.id}`} className="rounded-full px-3 py-1.5 text-xs font-medium text-link hover:bg-chip">
+            <Link href={`/admin/activities/${a.id}`} className="rounded-md px-3 py-1.5 text-xs font-medium text-link hover:bg-chip">
               수정
             </Link>
             <form action={deleteActivityAction}>

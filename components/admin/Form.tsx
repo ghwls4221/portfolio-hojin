@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 // 관리자 폼에서 반복해서 쓰는 입력칸 모음입니다.
 const fieldClass =
-  "w-full rounded-xl border border-hairline bg-card px-4 py-2.5 text-sm text-ink outline-none placeholder:text-mute focus:border-link focus:ring-4 focus:ring-link/15";
+  "w-full rounded-md border border-hairline bg-card px-4 py-2.5 text-sm text-ink outline-none placeholder:text-mute focus:border-link focus:ring-2 focus:ring-link/20";
 
 type FieldProps = {
   name: string;
@@ -68,7 +68,7 @@ export function Select({
 
 export function Panel({ title, children }: { title?: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 rounded-[24px] bg-card p-6 shadow-[0_2px_24px_rgba(0,0,0,0.06)] sm:p-8">
+    <section className="flex flex-col gap-4 rounded-lg border border-hairline bg-card p-6 sm:p-8">
       {title && <h2 className="text-lg font-semibold text-ink">{title}</h2>}
       {children}
     </section>

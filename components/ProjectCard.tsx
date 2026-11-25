@@ -2,55 +2,34 @@ import Image from "next/image";
 import type { Project } from "@/lib/projects";
 import { tagColor } from "@/lib/colors";
 
-// 아직 채우지 않은 "TODO_..." 주소는 링크 버튼을 숨깁니다.
+// 아직 채우지 않은 "TODO_..." 주소는 링크를 숨깁니다.
 function isUrl(value: string) {
   return value.startsWith("http://") || value.startsWith("https://");
 }
 
+const CATEGORY_LABEL: Record<Project["category"], string> = {
+  course: "수업",
+  team: "팀",
+  personal: "개인",
+};
+
+// 이력서의 프로젝트 한 줄 — 왼쪽은 기간·구분, 오른쪽은 내용
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="overflow-hidden rounded-[28px] bg-card shadow-[0_2px_24px_rgba(0,0,0,0.06)]">
-      <div className="flex flex-col items-center gap-4 px-6 pb-8 pt-12 text-center sm:px-12">
-        {project.period && (
-          <p className="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
-            {project.period}
-          </p>
-        )}
-        <h3 className="text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          {project.title}
-        </h3>
-        <p className="max-w-2xl text-balance text-base leading-7 text-mute sm:text-lg">
-          {project.summary}
-        </p>
+    <article className="grid gap-2 py-5 sm:grid-cols-[140px_1fr] sm:gap-6">
+      <div className="flex flex-row items-center gap-2 text-sm text-mute sm:flex-col sm:items-start sm:gap-1.5">
+        {project.period && <span className="tabular-nums">{project.period}</span>}
+        <span className={tagColor(project.category === "team" ? 4 : project.category === "course" ? 1 : 2)}>
+          {CATEGORY_LABEL[project.category]} 프로젝트
+        </span>
+      </div>
 
-        {/* 주요 버튼 — 파란 알약 버튼 + 텍스트 링크 */}
-        {(isUrl(project.repoUrl) || isUrl(project.deployUrl)) && (
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2">
-            {isUrl(project.deployUrl) && (
-              <a
-                href={project.deployUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-link px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-link-hover"
-              >
-                배포 사이트
-              </a>
-            )}
-            {isUrl(project.repoUrl) && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-link hover:underline"
-              >
-                저장소 보기 ›
-              </a>
-            )}
-          </div>
-        )}
+      <div className="flex min-w-0 flex-col gap-2.5">
+        <h3 className="text-lg font-semibold text-ink">{project.title}</h3>
+        <p className="text-[15px] leading-7 text-ink/85">{project.summary}</p>
 
         {project.highlights.length > 0 && (
-          <ul className="flex max-w-2xl flex-col gap-1 pt-2 text-sm text-mute">
+          <ul className="flex list-disc flex-col gap-1 pl-5 text-[15px] leading-7 text-ink/85 marker:text-mute">
             {project.highlights.map((h) => (
               <li key={h}>{h}</li>
             ))}
@@ -58,55 +37,47 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
 
         {project.tech.length > 0 && (
-          <ul className="flex flex-wrap justify-center gap-2 pt-2">
-            {project.tech.map((t, i) => (
-              <li key={t} className={`rounded-full px-3 py-1 text-xs font-semibold ${tagColor(i)}`}>
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
+            {project.tech.map((t) => (
+              <span key={t} className={tagColor(0)}>
                 {t}
-              </li>
+              </span>
             ))}
-          </ul>
+          </div>
         )}
-      </div>
 
-      {/* 스크린샷 — 카드 아래쪽을 크게 채움, 누르면 배포 사이트로 이동 */}
-      {project.image && (
-        <div className="bg-linear-to-br from-blue-500 via-violet-500 to-pink-500 px-6 pt-10 sm:px-12 sm:pt-14 dark:from-blue-600 dark:via-violet-600 dark:to-pink-600">
-          <a
-            href={isUrl(project.deployUrl) ? project.deployUrl : undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block overflow-hidden rounded-t-2xl shadow-[0_-8px_40px_rgba(0,0,0,0.25)]"
-          >
-            <Image
-              src={project.image}
-              alt={`${project.title} 화면`}
-              width={1280}
-              height={720}
-              className="h-auto w-full transition-transform duration-500 hover:scale-[1.015]"
-            />
-          </a>
-        </div>
-      )}
-
-      {/* 바로가기 — 배포 사이트의 주요 페이지로 바로 이동 (발표 데모용) */}
-      {project.links.length > 0 && (
-        <div className="flex flex-col items-center gap-3 border-t border-hairline/50 px-6 py-6">
-          <p className="text-xs font-semibold text-mute">바로가기</p>
-          <div className="flex flex-wrap justify-center gap-2">
+        {(isUrl(project.deployUrl) || isUrl(project.repoUrl) || project.links.length > 0) && (
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
+            {isUrl(project.deployUrl) && (
+              <a href={project.deployUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                ↗ 배포 사이트
+              </a>
+            )}
+            {isUrl(project.repoUrl) && (
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
+                ↗ GitHub
+              </a>
+            )}
             {project.links.map((l) => (
-              <a
-                key={l.url}
-                href={l.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-hairline px-3.5 py-1.5 text-xs text-ink transition-colors hover:border-link hover:text-link"
-              >
+              <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="text-mute hover:text-link hover:underline">
                 {l.label}
               </a>
             ))}
           </div>
-        </div>
-      )}
+        )}
+
+        {/* 스크린샷은 노션 토글처럼 접어 둡니다 */}
+        {project.image && (
+          <details className="no-print group mt-1">
+            <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded px-1 py-0.5 text-sm text-mute hover:bg-chip [&::-webkit-details-marker]:hidden">
+              <span className="inline-block transition-transform group-open:rotate-90">▸</span> 화면 보기
+            </summary>
+            <div className="mt-2 overflow-hidden rounded-md border border-hairline">
+              <Image src={project.image} alt={`${project.title} 화면`} width={1280} height={720} className="h-auto w-full" />
+            </div>
+          </details>
+        )}
+      </div>
     </article>
   );
 }

@@ -14,7 +14,7 @@ export default async function AdminProfilePage({
   return (
     <form action={updateProfileAction} className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-semibold tracking-tight text-ink">프로필</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-ink">프로필</h1>
         {saved && <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">저장했어요 ✓</p>}
       </div>
 

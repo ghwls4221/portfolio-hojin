@@ -22,7 +22,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-6 py-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-violet-600 dark:text-violet-400">관리자</p>
+          <p className="text-xs font-semibold text-mute">관리자</p>
           <p className="text-sm text-mute">{user.name}님으로 로그인함</p>
         </div>
         <div className="flex items-center gap-3 text-sm">
@@ -30,7 +30,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
             사이트 보기 ›
           </Link>
           <form action={logoutAction}>
-            <button type="submit" className="rounded-full border border-hairline px-3.5 py-1.5 text-xs text-ink hover:border-link hover:text-link">
+            <button type="submit" className="rounded-md border border-hairline px-3.5 py-1.5 text-xs text-ink hover:border-link hover:text-link">
               로그아웃
             </button>
           </form>
@@ -41,7 +41,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <Link
             key={m.href}
             href={m.href}
-            className="rounded-full bg-chip px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-link hover:text-white"
+            className="rounded-md px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-link hover:text-white"
           >
             {m.label}
           </Link>

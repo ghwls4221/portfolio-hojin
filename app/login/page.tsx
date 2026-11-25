@@ -6,7 +6,7 @@ import { SubmitButton } from "@/components/SubmitButton";
 export const dynamic = "force-dynamic";
 
 const fieldClass =
-  "w-full rounded-xl border border-hairline bg-card px-4 py-3 text-sm text-ink outline-none placeholder:text-mute focus:border-link focus:ring-4 focus:ring-link/15";
+  "w-full rounded-md border border-hairline bg-card px-4 py-3 text-sm text-ink outline-none placeholder:text-mute focus:border-link focus:ring-2 focus:ring-link/20";
 
 // 관리자 전용 로그인 화면입니다. 회원가입 링크는 일부러 없습니다.
 export default async function LoginPage({
@@ -23,15 +23,15 @@ export default async function LoginPage({
   return (
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 px-6 py-24">
       <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-3xl font-semibold tracking-tight text-ink">관리자 로그인</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-ink">관리자 로그인</h1>
         <p className="text-sm text-mute">포트폴리오 내용을 관리하는 페이지예요.</p>
       </div>
       <form
         action={loginAction}
-        className="flex flex-col gap-3 rounded-[28px] bg-card p-6 shadow-[0_2px_24px_rgba(0,0,0,0.06)]"
+        className="flex flex-col gap-3 rounded-lg border border-hairline bg-card p-6"
       >
         {error && (
-          <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600 dark:bg-red-500/10 dark:text-red-400">
+          <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-600 dark:bg-red-500/10 dark:text-red-400">
             이메일 또는 비밀번호가 올바르지 않습니다.
           </p>
         )}

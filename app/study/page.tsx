@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { auth } from "@/auth";
 import { getStudyNotes, getStudySubjects } from "@/lib/study";
-import { GRADIENT_TEXT, tagColor } from "@/lib/colors";
+import { tagColor, tagColorFor } from "@/lib/colors";
 
 export const dynamic = "force-dynamic";
 
@@ -21,19 +21,19 @@ export default async function StudyPage({
   const notes = await getStudyNotes({ includePrivate: isAdmin, subject });
 
   const chip = (active: boolean) =>
-    `rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-      active ? "bg-link text-white" : "bg-card text-ink hover:text-link"
+    `rounded-md px-2.5 py-1 text-sm transition-colors ${
+      active ? "bg-ink text-canvas" : "text-mute hover:bg-chip hover:text-ink"
     }`;
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-6 py-20">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <h1 className={`text-5xl font-semibold tracking-tight ${GRADIENT_TEXT}`}>공부 기록</h1>
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 pb-24 pt-14 sm:px-6 sm:pt-20">
+      <div className="flex flex-col gap-2">
+        <h1 className="text-4xl font-bold tracking-tight text-ink">공부 기록</h1>
         <p className="text-lg text-mute">수업과 혼자 공부한 내용을 정리해 두는 곳이에요.</p>
       </div>
 
       {subjects.length > 1 && (
-        <nav className="flex flex-wrap justify-center gap-2">
+        <nav className="-mt-2 flex flex-wrap gap-1">
           <Link href="/study" className={chip(!subject)}>
             전체
           </Link>
@@ -45,31 +45,31 @@ export default async function StudyPage({
         </nav>
       )}
 
-      <ul className="flex flex-col gap-4">
+      <ul className="flex flex-col divide-y divide-hairline border-y border-hairline">
         {notes.length === 0 && (
-          <li className="rounded-[24px] bg-card px-6 py-10 text-center text-sm text-mute">아직 정리한 글이 없어요.</li>
+          <li className="py-10 text-center text-sm text-mute">아직 정리한 글이 없어요.</li>
         )}
         {notes.map((n) => (
           <li key={n.id}>
             <Link
               href={`/study/${n.id}`}
-              className="group flex flex-col gap-2 rounded-[24px] bg-card p-6 shadow-[0_2px_24px_rgba(0,0,0,0.06)] transition-transform hover:-translate-y-0.5 sm:p-7"
+              className="group -mx-2 flex flex-col gap-1.5 rounded px-2 py-4 transition-colors hover:bg-soft"
             >
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="tabular-nums text-mute">{n.date}</span>
-                <span className="rounded-full bg-violet-100 px-2.5 py-0.5 font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                <span className={tagColorFor(n.subject)}>
                   {n.subject}
                 </span>
                 {!n.isPublic && (
-                  <span className="rounded-full bg-chip px-2.5 py-0.5 font-semibold text-mute">비공개</span>
+                  <span className="tag tag-0">비공개</span>
                 )}
               </div>
-              <p className="text-lg font-semibold text-ink group-hover:text-link">{n.title}</p>
+              <p className="text-lg font-semibold text-ink">{n.title}</p>
               {n.summary && <p className="text-sm leading-6 text-mute">{n.summary}</p>}
               {n.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {n.tags.map((t, i) => (
-                    <span key={t} className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${tagColor(i)}`}>
+                    <span key={t} className={`${tagColor(i)}`}>
                       #{t}
                     </span>
                   ))}

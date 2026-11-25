@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { getStudyNote } from "@/lib/study";
-import { tagColor } from "@/lib/colors";
+import { tagColor, tagColorFor } from "@/lib/colors";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ export default async function StudyNotePage({ params }: { params: Promise<{ id: 
   if (!note || (!note.isPublic && !isAdmin)) notFound();
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 pb-24 pt-10 sm:px-6">
       <div className="flex items-center justify-between">
         <Link href="/study" className="text-sm text-link hover:underline">
           ‹ 공부 기록
@@ -27,34 +27,34 @@ export default async function StudyNotePage({ params }: { params: Promise<{ id: 
         )}
       </div>
 
-      <article className="flex flex-col gap-6 rounded-[28px] bg-card p-8 shadow-[0_2px_24px_rgba(0,0,0,0.06)] sm:p-12">
+      <article className="flex flex-col gap-6">
         <header className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="tabular-nums text-mute">{note.date}</span>
             <Link
               href={`/study?subject=${encodeURIComponent(note.subject)}`}
-              className="rounded-full bg-violet-100 px-2.5 py-0.5 font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300"
+              className={tagColorFor(note.subject)}
             >
               {note.subject}
             </Link>
-            {!note.isPublic && <span className="rounded-full bg-chip px-2.5 py-0.5 font-semibold text-mute">비공개</span>}
+            {!note.isPublic && <span className="tag tag-0">비공개</span>}
           </div>
-          <h1 className="text-balance text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+          <h1 className="text-balance text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
             {note.title}
           </h1>
           {note.summary && <p className="text-lg leading-7 text-mute">{note.summary}</p>}
         </header>
 
         {note.content && (
-          <div className="whitespace-pre-wrap break-words border-t border-hairline/60 pt-6 text-base leading-8 text-ink/90">
+          <div className="whitespace-pre-wrap break-words border-t border-hairline pt-6 text-base leading-8 text-ink/90">
             {note.content}
           </div>
         )}
 
         {(note.tags.length > 0 || note.link) && (
-          <footer className="flex flex-wrap items-center gap-2 border-t border-hairline/60 pt-5">
+          <footer className="flex flex-wrap items-center gap-2 border-t border-hairline pt-5">
             {note.tags.map((t, i) => (
-              <span key={t} className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${tagColor(i)}`}>
+              <span key={t} className={`${tagColor(i)}`}>
                 #{t}
               </span>
             ))}
