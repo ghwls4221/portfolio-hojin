@@ -19,9 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <article className="grid gap-2 py-5 sm:grid-cols-[140px_1fr] sm:gap-6">
       <div className="flex flex-row items-center gap-2 text-sm text-mute sm:flex-col sm:items-start sm:gap-1.5">
         {project.period && <span className="tabular-nums">{project.period}</span>}
-        <span className={tagColor(project.category === "team" ? 4 : project.category === "course" ? 1 : 2)}>
-          {CATEGORY_LABEL[project.category]} 프로젝트
-        </span>
+        <span className="text-xs">{CATEGORY_LABEL[project.category]} 프로젝트</span>
       </div>
 
       <div className="flex min-w-0 flex-col gap-2.5">

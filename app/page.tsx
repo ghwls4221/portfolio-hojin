@@ -7,7 +7,7 @@ import { getProfile } from "@/lib/profile";
 import { getProjects, type ProjectCategory } from "@/lib/projects";
 import { getActivities } from "@/lib/activities";
 import { getStudyNotes } from "@/lib/study";
-import { tagColor, tagColorFor } from "@/lib/colors";
+import { tagColorFor } from "@/lib/colors";
 
 // 요청마다 DB에서 최신 내용을 읽도록 동적 렌더링으로 지정합니다.
 export const dynamic = "force-dynamic";
@@ -67,24 +67,9 @@ export default async function Home() {
           )}
           {profile.about.interests.length > 0 && (
             <Property label="관심 분야">
-              <div className="flex flex-wrap gap-1.5">
-                {profile.about.interests.map((t, i) => (
-                  <span key={t} className={tagColor(i + 1)}>
-                    {t}
-                  </span>
-                ))}
-              </div>
+              {profile.about.interests.join(", ")}
             </Property>
           )}
-          <Property label="포트폴리오">
-            <span className="text-ink/80">
-              프로젝트 {projects.length}개 ·{" "}
-              <Link href="/study" className="text-link hover:underline">
-                공부 기록
-              </Link>{" "}
-              · 활동 {activities.length}건
-            </span>
-          </Property>
         </div>
       </header>
 
@@ -96,19 +81,6 @@ export default async function Home() {
             <p key={p}>{p}</p>
           ))}
         </div>
-        {profile.about.thisSemester.length > 0 && (
-          <div className="mt-5 rounded-md bg-soft px-4 py-3">
-            <p className="mb-2 text-sm font-semibold text-ink">💡 이번 학기에 한 것</p>
-            <ul className="flex flex-col gap-1.5 text-sm leading-6">
-              {profile.about.thisSemester.map((item) => (
-                <li key={item.label} className="grid gap-1 sm:grid-cols-[110px_1fr] sm:gap-3">
-                  <span className="font-medium text-ink">{item.label}</span>
-                  <span className="text-ink/80">{item.text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </Section>
 
       {profile.skills.length > 0 && (

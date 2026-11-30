@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { getStudyNote } from "@/lib/study";
-import { tagColor, tagColorFor } from "@/lib/colors";
+import { tagColorFor } from "@/lib/colors";
 
 export const dynamic = "force-dynamic";
 
@@ -53,8 +53,8 @@ export default async function StudyNotePage({ params }: { params: Promise<{ id: 
 
         {(note.tags.length > 0 || note.link) && (
           <footer className="flex flex-wrap items-center gap-2 border-t border-hairline pt-5">
-            {note.tags.map((t, i) => (
-              <span key={t} className={`${tagColor(i)}`}>
+            {note.tags.map((t) => (
+              <span key={t} className="text-xs text-mute">
                 #{t}
               </span>
             ))}

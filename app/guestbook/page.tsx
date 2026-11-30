@@ -21,7 +21,7 @@ export default async function GuestbookPage({
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 pb-24 pt-14 sm:px-6 sm:pt-20">
       <div className="flex flex-col gap-2 border-b border-hairline pb-6">
         <h1 className={`text-4xl font-bold tracking-tight text-ink`}>방명록</h1>
-        <p className="text-lg text-mute">한마디 남겨주세요. MongoDB에 저장됩니다.</p>
+        <p className="text-lg text-mute">다녀가셨다면 한마디 남겨 주세요.</p>
       </div>
 
       <form

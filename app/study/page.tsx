@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { auth } from "@/auth";
 import { getStudyNotes, getStudySubjects } from "@/lib/study";
-import { tagColor, tagColorFor } from "@/lib/colors";
+import { tagColorFor } from "@/lib/colors";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +29,7 @@ export default async function StudyPage({
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 pb-24 pt-14 sm:px-6 sm:pt-20">
       <div className="flex flex-col gap-2">
         <h1 className="text-4xl font-bold tracking-tight text-ink">공부 기록</h1>
-        <p className="text-lg text-mute">수업과 혼자 공부한 내용을 정리해 두는 곳이에요.</p>
+        <p className="text-lg text-mute">수업과 자격증 공부, CTF를 하면서 정리한 노트예요.</p>
       </div>
 
       {subjects.length > 1 && (
@@ -68,8 +68,8 @@ export default async function StudyPage({
               {n.summary && <p className="text-sm leading-6 text-mute">{n.summary}</p>}
               {n.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  {n.tags.map((t, i) => (
-                    <span key={t} className={`${tagColor(i)}`}>
+                  {n.tags.map((t) => (
+                    <span key={t} className="text-xs text-mute">
                       #{t}
                     </span>
                   ))}
