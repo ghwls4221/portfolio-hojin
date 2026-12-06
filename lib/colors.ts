@@ -1,18 +1,17 @@
-// 태그(기술 스택)에 순서대로 돌려 쓰는 색 — 라이트/다크 모드 모두 읽히게 배경과 글자를 짝으로 지정
-export const TAG_COLORS = [
-  "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
-  "bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300",
-  "bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300",
-  "bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300",
-  "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
-  "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300",
-  "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
-];
-
+// 태그(기술 스택·과목 등)에 순서대로 돌려 쓰는 노션 스타일 색 — 실제 색은 globals.css의 .tag-0 ~ .tag-7
 export function tagColor(index: number) {
-  return TAG_COLORS[index % TAG_COLORS.length];
+  return `tag tag-${((index % 8) + 8) % 8}`;
 }
 
-// 큰 제목에 쓰는 그라데이션 글자 (파랑 → 보라 → 분홍)
-export const GRADIENT_TEXT =
-  "bg-linear-to-r from-blue-600 via-violet-600 to-pink-500 bg-clip-text text-transparent dark:from-blue-400 dark:via-violet-400 dark:to-pink-400";
+// 같은 글자는 언제나 같은 색이 되도록 (과목 이름 등)
+export function tagColorFor(label: string) {
+  let h = 0;
+  for (const ch of label) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return tagColor(1 + (h % 7));
+}
+
+// 예전 디자인의 그라데이션 제목 자리 — 이제는 차분한 기본 글자색
+export const GRADIENT_TEXT = "text-ink";
+
+// 테두리만 있는 상자 (노션 블록 느낌)
+export const BOX = "rounded-lg border border-hairline bg-card";

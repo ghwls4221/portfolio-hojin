@@ -1,136 +1,144 @@
+import Link from "next/link";
 import { ProjectCard } from "@/components/ProjectCard";
-import { profile } from "@/data/profile";
+import { Timeline } from "@/components/Timeline";
+import { Section } from "@/components/Section";
+import { PrintButton } from "@/components/PrintButton";
+import { getProfile } from "@/lib/profile";
 import { getProjects, type ProjectCategory } from "@/lib/projects";
-import { GRADIENT_TEXT, tagColor } from "@/lib/colors";
+import { getActivities } from "@/lib/activities";
+import { getStudyNotes } from "@/lib/study";
+import { tagColorFor } from "@/lib/colors";
 
-// 요청마다 DB에서 최신 목록을 읽도록 동적 렌더링으로 지정합니다.
-// (빌드 시점에 DB에 접속하지 않으므로 Vercel 빌드도 안전합니다.)
+// 요청마다 DB에서 최신 내용을 읽도록 동적 렌더링으로 지정합니다.
 export const dynamic = "force-dynamic";
 
-const SECTIONS: { category: ProjectCategory; title: string }[] = [
-  { category: "course", title: "수업 실습 프로젝트" },
-  { category: "team", title: "팀 프로젝트" },
-  { category: "personal", title: "개인 프로젝트" },
-];
+const PROJECT_ORDER: ProjectCategory[] = ["team", "personal", "course"];
 
-// Server Component — useEffect/fetch 없이 await로 DB를 바로 조회합니다.
+// 노션 페이지 속성처럼 "이름 | 값" 한 줄
+function Property({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[88px_1fr] items-start gap-3 py-1 text-sm sm:grid-cols-[120px_1fr]">
+      <span className="text-mute">{label}</span>
+      <div className="min-w-0 text-ink">{children}</div>
+    </div>
+  );
+}
+
+// 홈 = 한 장짜리 이력서. 모든 내용은 DB에서 읽고, 관리자 페이지에서 고치면 바로 반영됩니다.
 export default async function Home() {
-  const projects = await getProjects();
+  const [profile, projects, activities, notes] = await Promise.all([
+    getProfile(),
+    getProjects(),
+    getActivities(),
+    getStudyNotes({ limit: 5 }),
+  ]);
+
+  const sortedProjects = [...projects].sort(
+    (a, b) => PROJECT_ORDER.indexOf(a.category) - PROJECT_ORDER.indexOf(b.category) || a.order - b.order
+  );
 
   return (
-    <main className="flex w-full flex-col">
-      {/* 히어로 — 가운데 정렬, 큰 제목, 넓은 여백 */}
-      <section className="relative overflow-hidden bg-card px-6 pb-20 pt-24 text-center sm:pt-28">
-        {/* 히어로 뒤의 은은한 컬러 빛 (장식) */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-[110%] rounded-full bg-blue-400/25 blur-3xl dark:bg-blue-500/20" />
-          <div className="absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-400/25 blur-3xl dark:bg-violet-500/20" />
-          <div className="absolute -top-32 left-1/2 h-96 w-96 translate-x-[10%] rounded-full bg-pink-400/25 blur-3xl dark:bg-pink-500/20" />
-        </div>
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-5">
-          <p className="text-base font-semibold text-violet-600 dark:text-violet-400">{profile.school}</p>
-          <h1 className="text-balance text-5xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-6xl">
-            안녕하세요,
-            <br />
-            <span className={GRADIENT_TEXT}>{profile.name}</span>입니다.
-          </h1>
-          <p className="max-w-2xl text-balance text-lg leading-8 text-mute sm:text-xl">
-            {profile.intro}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 pt-1 text-lg">
-            <a href="#projects" className="text-link hover:underline">
-              프로젝트 보기 ›
-            </a>
-            {profile.githubUrl.startsWith("http") && (
-              <a
-                href={profile.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link hover:underline"
-              >
-                GitHub ›
-              </a>
-            )}
+    <main className="mx-auto flex w-full max-w-4xl flex-col gap-14 px-4 pb-24 pt-14 sm:px-6 sm:pt-20">
+      {/* 머리말 — 이름, 한 줄 소개, 기본 정보 */}
+      <header className="flex flex-col gap-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-mute">{profile.school}</p>
+            <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">{profile.name}</h1>
+            {profile.about.headline && <p className="text-lg text-ink/80">{profile.about.headline}</p>}
           </div>
-          <ul className="flex flex-wrap justify-center gap-2 pt-6">
-            {profile.skills.map((s, i) => (
-              <li key={s} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${tagColor(i)}`}>
-                {s}
-              </li>
-            ))}
-          </ul>
+          <PrintButton />
+        </div>
+
+        <div className="border-y border-hairline py-2">
           {profile.email && (
-            <p className="text-sm text-mute">
-              연락처:{" "}
+            <Property label="이메일">
               <a href={`mailto:${profile.email}`} className="text-link hover:underline">
                 {profile.email}
               </a>
-            </p>
+            </Property>
+          )}
+          {profile.githubUrl.startsWith("http") && (
+            <Property label="GitHub">
+              <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="break-all text-link hover:underline">
+                {profile.githubUrl.replace(/^https?:\/\//, "")}
+              </a>
+            </Property>
+          )}
+          {profile.about.interests.length > 0 && (
+            <Property label="관심 분야">
+              {profile.about.interests.join(", ")}
+            </Property>
           )}
         </div>
-      </section>
+      </header>
 
-      {/* 자기소개 — 왼쪽은 소개 글, 오른쪽은 이번 학기에 한 것 */}
-      <section id="about" className="scroll-mt-12 px-6 pt-20">
-        <div className="mx-auto flex max-w-5xl flex-col gap-8">
-          <h2 className={`text-center text-4xl font-semibold tracking-tight sm:text-5xl ${GRADIENT_TEXT}`}>
-            About
-          </h2>
-          <div className="grid gap-6 rounded-[28px] bg-card p-8 shadow-[0_2px_24px_rgba(0,0,0,0.06)] sm:p-12 md:grid-cols-2 md:gap-12">
-            <div className="flex min-w-0 flex-col gap-4">
-              <h3 className="text-balance text-2xl font-semibold leading-snug tracking-tight text-ink sm:text-3xl">
-                {profile.about.headline}
-              </h3>
-              {profile.about.paragraphs.map((p) => (
-                <p key={p} className="text-base leading-7 text-mute">
-                  {p}
-                </p>
-              ))}
-              <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="text-xs font-semibold text-mute">관심 분야</span>
-                {profile.about.interests.map((t, i) => (
-                  <span key={t} className={`rounded-full px-3 py-1 text-xs font-semibold ${tagColor(i + 1)}`}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="flex min-w-0 flex-col gap-4">
-              <p className="text-sm font-semibold text-violet-600 dark:text-violet-400">이번 학기에 한 것</p>
-              <ul className="flex flex-col gap-4">
-                {profile.about.thisSemester.map((item, i) => (
-                  <li key={item.label} className="flex gap-3">
-                    <span className={`mt-0.5 h-fit shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tagColor(i)}`}>
-                      {item.label}
-                    </span>
-                    <p className="text-sm leading-6 text-ink/90">{item.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <Section id="about" title="소개">
+        <div className="flex flex-col gap-3 text-[15px] leading-8 text-ink/90">
+          {/* 소개 문단이 없으면 한 줄 소개(intro)를 대신 보여줍니다 */}
+          {profile.about.paragraphs.length === 0 && profile.intro && <p>{profile.intro}</p>}
+          {profile.about.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+      </Section>
+
+      {profile.skills.length > 0 && (
+        <Section title="기술 스택">
+          <div className="flex flex-wrap gap-2">
+            {profile.skills.map((s) => (
+              <span key={s} className="rounded-md border border-hairline px-2.5 py-1 text-sm text-ink">
+                {s}
+              </span>
+            ))}
           </div>
-        </div>
-      </section>
+        </Section>
+      )}
 
-      {/* 프로젝트 — 연회색 바탕 위에 큰 둥근 카드 */}
-      <section id="projects" className="scroll-mt-12 px-6 py-20">
-        <div className="mx-auto flex max-w-5xl flex-col gap-20">
-          {SECTIONS.map(({ category, title }) => {
-            const items = projects.filter((p) => p.category === category);
-            if (items.length === 0) return null;
-            return (
-              <div key={category} className="flex flex-col gap-8">
-                <h2 className={`text-center text-4xl font-semibold tracking-tight sm:text-5xl ${GRADIENT_TEXT}`}>
-                  {title}
-                </h2>
-                {items.map((p) => (
-                  <ProjectCard key={p.id} project={p} />
-                ))}
-              </div>
-            );
-          })}
+      <Section id="projects" title="프로젝트">
+        <div className="flex flex-col divide-y divide-hairline">
+          {sortedProjects.map((p) => (
+            <ProjectCard key={p.id} project={p} />
+          ))}
         </div>
-      </section>
+      </Section>
+
+      {notes.length > 0 && (
+        <Section
+          id="study"
+          title="최근 공부 기록"
+          action={
+            <Link href="/study" className="no-print text-sm text-mute hover:text-link">
+              전체 보기 →
+            </Link>
+          }
+        >
+          <ul className="flex flex-col">
+            {notes.map((n) => (
+              <li key={n.id}>
+                <Link
+                  href={`/study/${n.id}`}
+                  className="-mx-2 grid gap-1 rounded px-2 py-2.5 transition-colors hover:bg-soft sm:grid-cols-[140px_1fr] sm:gap-6"
+                >
+                  <span className="flex items-center gap-2 text-sm text-mute">
+                    <span className="tabular-nums">{n.date.replaceAll("-", ".")}</span>
+                  </span>
+                  <span className="flex min-w-0 flex-wrap items-center gap-2">
+                    <span className={tagColorFor(n.subject)}>{n.subject}</span>
+                    <span className="font-medium text-ink">{n.title}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {activities.length > 0 && (
+        <Section id="timeline" title="활동">
+          <Timeline activities={activities} />
+        </Section>
+      )}
     </main>
   );
 }
