@@ -12,7 +12,7 @@ import { tagColorFor } from "@/lib/colors";
 // 요청마다 DB에서 최신 내용을 읽도록 동적 렌더링으로 지정합니다.
 export const dynamic = "force-dynamic";
 
-const PROJECT_ORDER: ProjectCategory[] = ["team", "personal", "course"];
+const PROJECT_ORDER: ProjectCategory[] = ["team", "internal", "personal", "course"];
 
 // 노션 페이지 속성처럼 "이름 | 값" 한 줄
 function Property({ label, children }: { label: string; children: React.ReactNode }) {

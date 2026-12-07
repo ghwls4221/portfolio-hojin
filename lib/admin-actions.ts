@@ -84,7 +84,7 @@ export async function updateProfileAction(formData: FormData) {
 
 // ---------- 프로젝트 ----------
 
-const PROJECT_CATEGORIES: ProjectCategory[] = ["course", "team", "personal"];
+const PROJECT_CATEGORIES: ProjectCategory[] = ["course", "team", "personal", "internal"];
 
 export async function saveProjectAction(formData: FormData) {
   await requireAdmin();

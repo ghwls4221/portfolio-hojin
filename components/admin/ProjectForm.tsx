@@ -7,6 +7,7 @@ const CATEGORY_OPTIONS = [
   { value: "course", label: "수업 실습 프로젝트" },
   { value: "team", label: "팀 프로젝트" },
   { value: "personal", label: "개인 프로젝트" },
+  { value: "internal", label: "대내 프로젝트" },
 ];
 
 // 새 프로젝트와 수정 화면이 같이 쓰는 폼입니다. project가 있으면 수정, 없으면 새로 만들기.

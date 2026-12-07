@@ -9,7 +9,7 @@ const projectSchema = new Schema(
     category: {
       type: String,
       required: true,
-      enum: ["course", "team", "personal"],
+      enum: ["course", "team", "personal", "internal"],
     },
     period: { type: String, default: "" }, // 예: "3~7주차"
     highlights: { type: [String], default: [] }, // 구현한 기능 목록

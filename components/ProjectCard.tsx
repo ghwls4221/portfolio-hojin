@@ -11,6 +11,7 @@ const CATEGORY_LABEL: Record<Project["category"], string> = {
   course: "수업",
   team: "팀",
   personal: "개인",
+  internal: "대내",
 };
 
 // 이력서의 프로젝트 한 줄 — 왼쪽은 기간·구분, 오른쪽은 내용

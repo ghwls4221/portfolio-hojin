@@ -2,7 +2,7 @@ import { connectDB } from "./mongodb";
 import { Project as ProjectModel } from "@/models/Project";
 import seedData from "@/data/projects.json";
 
-export type ProjectCategory = "course" | "team" | "personal";
+export type ProjectCategory = "course" | "team" | "personal" | "internal";
 
 export type Project = {
   id: string;

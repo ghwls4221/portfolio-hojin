@@ -3,7 +3,7 @@ import { getProjects } from "@/lib/projects";
 import { deleteProjectAction } from "@/lib/admin-actions";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 
-const CATEGORY_LABEL: Record<string, string> = { course: "수업 실습", team: "팀", personal: "개인" };
+const CATEGORY_LABEL: Record<string, string> = { course: "수업 실습", team: "팀", personal: "개인", internal: "대내" };
 
 export default async function AdminProjectsPage() {
   const projects = await getProjects();
