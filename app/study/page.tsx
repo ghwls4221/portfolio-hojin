@@ -28,6 +28,9 @@ export default async function StudyPage({
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 pb-24 pt-14 sm:px-6 sm:pt-20">
       <div className="flex flex-col gap-2">
+        <p className="font-mono text-sm text-mute">
+          <span className="text-link">$</span> cat study.log
+        </p>
         <h1 className="text-4xl font-bold tracking-tight text-ink">공부 기록</h1>
         <p className="text-lg text-mute">수업과 자격증 공부, CTF를 하면서 정리한 노트예요.</p>
       </div>

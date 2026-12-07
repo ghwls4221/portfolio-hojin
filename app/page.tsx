@@ -14,11 +14,11 @@ export const dynamic = "force-dynamic";
 
 const PROJECT_ORDER: ProjectCategory[] = ["team", "internal", "personal", "course"];
 
-// 노션 페이지 속성처럼 "이름 | 값" 한 줄
+// 터미널 출력처럼 "이름: 값" 한 줄
 function Property({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[88px_1fr] items-start gap-3 py-1 text-sm sm:grid-cols-[120px_1fr]">
-      <span className="text-mute">{label}</span>
+    <div className="grid grid-cols-[88px_1fr] items-start gap-3 py-0.5 text-sm sm:grid-cols-[110px_1fr]">
+      <span className="text-mute">{label}:</span>
       <div className="min-w-0 text-ink">{children}</div>
     </div>
   );
@@ -39,41 +39,59 @@ export default async function Home() {
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-14 px-4 pb-24 pt-14 sm:px-6 sm:pt-20">
-      {/* 머리말 — 이름, 한 줄 소개, 기본 정보 */}
-      <header className="flex flex-col gap-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            <p className="text-sm text-mute">{profile.school}</p>
-            <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">{profile.name}</h1>
-            {profile.about.headline && <p className="text-lg text-ink/80">{profile.about.headline}</p>}
+      {/* 머리말 — 터미널 창 안에 이름과 연락처 */}
+      <header className="term overflow-hidden">
+        <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2.5">
+          <div className="flex items-center gap-1.5" aria-hidden>
+            <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
+            <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
+            <span className="size-2.5 rounded-full bg-[#28c840]/80" />
           </div>
+          <p className="truncate font-mono text-xs text-mute">guest@portfolio: ~</p>
           <PrintButton />
         </div>
 
-        <div className="border-y border-hairline py-2">
-          {profile.email && (
-            <Property label="이메일">
-              <a href={`mailto:${profile.email}`} className="text-link hover:underline">
-                {profile.email}
-              </a>
-            </Property>
-          )}
-          {profile.githubUrl.startsWith("http") && (
-            <Property label="GitHub">
-              <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="break-all text-link hover:underline">
-                {profile.githubUrl.replace(/^https?:\/\//, "")}
-              </a>
-            </Property>
-          )}
-          {profile.about.interests.length > 0 && (
-            <Property label="관심 분야">
-              {profile.about.interests.join(", ")}
-            </Property>
-          )}
+        <div className="flex flex-col gap-5 px-5 py-7 font-mono sm:px-8 sm:py-9">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-mute">
+              <span className="text-link">$</span> whoami
+            </p>
+            <h1 className="font-sans text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              {profile.name}
+              <span className="cursor" aria-hidden />
+            </h1>
+            <p className="font-sans text-sm text-mute">{profile.school}</p>
+            {profile.about.headline && <p className="font-sans text-lg text-ink/80">{profile.about.headline}</p>}
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <p className="text-sm text-mute">
+              <span className="text-link">$</span> cat contact.txt
+            </p>
+            <div>
+              {profile.email && (
+                <Property label="email">
+                  <a href={`mailto:${profile.email}`} className="text-cyan hover:underline">
+                    {profile.email}
+                  </a>
+                </Property>
+              )}
+              {profile.githubUrl.startsWith("http") && (
+                <Property label="github">
+                  <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" className="break-all text-cyan hover:underline">
+                    {profile.githubUrl.replace(/^https?:\/\//, "")}
+                  </a>
+                </Property>
+              )}
+              {profile.about.interests.length > 0 && (
+                <Property label="interests">{profile.about.interests.join(", ")}</Property>
+              )}
+            </div>
+          </div>
         </div>
       </header>
 
-      <Section id="about" title="소개">
+      <Section id="about" title="소개" cmd="cat about.md">
         <div className="flex flex-col gap-3 text-[15px] leading-8 text-ink/90">
           {/* 소개 문단이 없으면 한 줄 소개(intro)를 대신 보여줍니다 */}
           {profile.about.paragraphs.length === 0 && profile.intro && <p>{profile.intro}</p>}
@@ -84,10 +102,10 @@ export default async function Home() {
       </Section>
 
       {profile.skills.length > 0 && (
-        <Section title="기술 스택">
+        <Section title="기술 스택" cmd="ls ./skills">
           <div className="flex flex-wrap gap-2">
             {profile.skills.map((s) => (
-              <span key={s} className="rounded-md border border-hairline px-2.5 py-1 text-sm text-ink">
+              <span key={s} className="rounded-md border border-hairline bg-card px-2.5 py-1 font-mono text-[13px] text-ink transition-colors hover:border-link/50 hover:text-link">
                 {s}
               </span>
             ))}
@@ -95,7 +113,7 @@ export default async function Home() {
         </Section>
       )}
 
-      <Section id="projects" title="프로젝트">
+      <Section id="projects" title="프로젝트" cmd="ls -l ./projects">
         <div className="flex flex-col divide-y divide-hairline">
           {sortedProjects.map((p) => (
             <ProjectCard key={p.id} project={p} />
@@ -107,8 +125,9 @@ export default async function Home() {
         <Section
           id="study"
           title="최근 공부 기록"
+          cmd="tail -n 5 study.log"
           action={
-            <Link href="/study" className="no-print text-sm text-mute hover:text-link">
+            <Link href="/study" className="no-print font-mono text-xs text-mute hover:text-link">
               전체 보기 →
             </Link>
           }
@@ -121,7 +140,7 @@ export default async function Home() {
                   className="-mx-2 grid gap-1 rounded px-2 py-2.5 transition-colors hover:bg-soft sm:grid-cols-[140px_1fr] sm:gap-6"
                 >
                   <span className="flex items-center gap-2 text-sm text-mute">
-                    <span className="tabular-nums">{n.date.replaceAll("-", ".")}</span>
+                    <span className="font-mono text-xs tabular-nums">{n.date.replaceAll("-", ".")}</span>
                   </span>
                   <span className="flex min-w-0 flex-wrap items-center gap-2">
                     <span className={tagColorFor(n.subject)}>{n.subject}</span>
@@ -135,7 +154,7 @@ export default async function Home() {
       )}
 
       {activities.length > 0 && (
-        <Section id="timeline" title="활동">
+        <Section id="timeline" title="활동" cmd="cat history.log">
           <Timeline activities={activities} />
         </Section>
       )}

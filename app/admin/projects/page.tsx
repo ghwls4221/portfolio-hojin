@@ -12,7 +12,7 @@ export default async function AdminProjectsPage() {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-3xl font-bold tracking-tight text-ink">프로젝트</h1>
-        <Link href="/admin/projects/new" className="rounded-md bg-link px-4 py-2 text-sm font-medium text-white hover:bg-link-hover">
+        <Link href="/admin/projects/new" className="rounded-md bg-link px-4 py-2 text-sm font-medium text-on-link hover:bg-link-hover">
           + 새 프로젝트
         </Link>
       </div>

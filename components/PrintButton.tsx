@@ -5,7 +5,7 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="no-print shrink-0 whitespace-nowrap rounded border border-hairline px-2.5 py-1 text-xs text-mute transition-colors hover:bg-chip hover:text-ink"
+      className="no-print shrink-0 whitespace-nowrap rounded border border-hairline px-2.5 py-1 font-mono text-xs text-mute transition-colors hover:bg-chip hover:text-ink"
     >
       PDF로 저장
     </button>

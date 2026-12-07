@@ -18,20 +18,19 @@ export async function SiteHeader() {
   return (
     <header className="no-print sticky top-0 z-50 border-b border-hairline bg-canvas/90 backdrop-blur">
       <div className="mx-auto flex h-12 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2 text-sm font-semibold text-ink">
-          <span className="grid size-6 place-items-center rounded bg-ink text-[11px] font-bold text-canvas">
-            {profile.name.slice(0, 1)}
-          </span>
+        <Link href="/" className="group flex shrink-0 items-center gap-1.5 font-mono text-sm font-semibold text-ink">
+          <span className="text-link transition-transform group-hover:translate-x-0.5">❯</span>
           <span className="hidden sm:inline">{profile.name}</span>
+          <span className="text-mute">~</span>
         </Link>
         <nav className="flex items-center gap-0.5 overflow-x-auto text-sm text-mute [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="shrink-0 rounded px-2 py-1 transition-colors hover:bg-chip hover:text-ink">
+            <Link key={n.href} href={n.href} className="shrink-0 rounded px-2 py-1 transition-colors hover:bg-chip hover:text-link">
               {n.label}
             </Link>
           ))}
           {session?.user && (
-            <Link href="/admin" className="ml-1 shrink-0 rounded bg-link px-2.5 py-1 font-medium text-white hover:bg-link-hover">
+            <Link href="/admin" className="ml-1 shrink-0 rounded bg-link px-2.5 py-1 font-medium text-on-link hover:bg-link-hover">
               관리
             </Link>
           )}

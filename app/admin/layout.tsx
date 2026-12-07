@@ -41,7 +41,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <Link
             key={m.href}
             href={m.href}
-            className="rounded-md px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-link hover:text-white"
+            className="rounded-md px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-link hover:text-on-link"
           >
             {m.label}
           </Link>

@@ -12,7 +12,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-link text-white hover:bg-link-hover",
+        default: "bg-link text-on-link hover:bg-link-hover",
         outline: "border border-hairline bg-card text-ink hover:border-link hover:text-link",
         ghost: "hover:bg-zinc-100 dark:hover:bg-zinc-800",
       },

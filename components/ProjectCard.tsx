@@ -19,16 +19,21 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="grid gap-2 py-5 sm:grid-cols-[140px_1fr] sm:gap-6">
       <div className="flex flex-row items-center gap-2 text-sm text-mute sm:flex-col sm:items-start sm:gap-1.5">
-        {project.period && <span className="tabular-nums">{project.period}</span>}
-        <span className="text-xs">{CATEGORY_LABEL[project.category]} 프로젝트</span>
+        {project.period && <span className="font-mono text-xs tabular-nums">{project.period}</span>}
+        <span className="rounded border border-link/30 bg-link/5 px-1.5 font-mono text-[11px] leading-5 text-link">
+          {CATEGORY_LABEL[project.category]} 프로젝트
+        </span>
       </div>
 
       <div className="flex min-w-0 flex-col gap-2.5">
-        <h3 className="text-lg font-semibold text-ink">{project.title}</h3>
+        <h3 className="text-lg font-semibold text-ink">
+          <span className="mr-1.5 font-mono text-link">▸</span>
+          {project.title}
+        </h3>
         <p className="text-[15px] leading-7 text-ink/85">{project.summary}</p>
 
         {project.highlights.length > 0 && (
-          <ul className="flex list-disc flex-col gap-1 pl-5 text-[15px] leading-7 text-ink/85 marker:text-mute">
+          <ul className="flex list-['›_'] flex-col gap-1 pl-5 text-[15px] leading-7 text-ink/85 marker:font-mono marker:text-link">
             {project.highlights.map((h) => (
               <li key={h}>{h}</li>
             ))}
@@ -46,7 +51,7 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
 
         {(isUrl(project.deployUrl) || isUrl(project.repoUrl) || project.links.length > 0) && (
-          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 font-mono text-[13px]">
             {isUrl(project.deployUrl) && (
               <a href={project.deployUrl} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">
                 ↗ 배포 사이트

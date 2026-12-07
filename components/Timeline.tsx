@@ -7,8 +7,8 @@ export function Timeline({ activities }: { activities: Activity[] }) {
       {activities.map((a) => (
         <li key={a.id} className="grid gap-1.5 py-3.5 sm:grid-cols-[140px_1fr] sm:gap-6">
           <div className="flex items-center gap-2 text-sm text-mute sm:flex-col sm:items-start sm:gap-1">
-            <span className="tabular-nums">{a.date.replace("-", ".")}</span>
-            <span className="text-xs">{a.category}</span>
+            <span className="font-mono text-xs tabular-nums">{a.date.replace("-", ".")}</span>
+            <span className="font-mono text-[11px] text-cyan">[{a.category}]</span>
           </div>
           <div className="flex min-w-0 flex-col gap-0.5">
             <p className="font-medium text-ink">

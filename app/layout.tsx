@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// 서체: Pretendard (한글이 깔끔하게 보이는 무료 서체). 불러오지 못하면 시스템 서체로 대체됩니다.
+// 서체: 본문은 Pretendard, 제목·라벨은 JetBrains Mono. 불러오지 못하면 시스템 서체로 대체됩니다.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko" className="h-full">
@@ -22,12 +22,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css" />
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <SiteHeader />
         {children}
-        <footer className="no-print mt-auto border-t border-hairline py-8 text-center text-xs text-mute">
-          Next.js 16 · MongoDB Atlas · Vercel
+        <footer className="no-print mt-auto border-t border-hairline py-8 text-center font-mono text-xs text-mute">
+          <span className="text-link">$</span> uptime — Next.js 16 · MongoDB Atlas · Vercel
         </footer>
       </body>
     </html>
