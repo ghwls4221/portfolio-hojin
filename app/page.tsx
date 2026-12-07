@@ -47,7 +47,7 @@ export default async function Home() {
             <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
             <span className="size-2.5 rounded-full bg-[#28c840]/80" />
           </div>
-          <p className="truncate font-mono text-xs text-mute">guest@portfolio: ~</p>
+          <p className="truncate font-mono text-xs text-mute">hojin@portfolio: ~</p>
           <PrintButton />
         </div>
 
