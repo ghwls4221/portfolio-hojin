@@ -29,7 +29,7 @@ function toActivity(doc: ActivityDocLike): Activity {
 const SEED: ActivityInput[] = [
   { date: "2026-09", title: "웹서버보안프로그래밍 수강 시작", description: "Next.js 16, MongoDB, Auth.js로 풀스택 웹 개발과 보안을 함께 배우기 시작했습니다.", category: "학습", link: "" },
   { date: "2026-10", title: "수업 실습 사이트 배포 (과제 #1~#5)", description: "공지사항 게시판에 카테고리·조회수, 회원가입·로그인(bcrypt, JWT)을 구현하고 Vercel에 배포했습니다.", category: "프로젝트", link: "https://wss-2026.vercel.app" },
-  { date: "2026-10", title: "팀 프로젝트 Secure Commerce Platform — 인증·보안 담당", description: "NextAuth 로그인, bcryptjs 비밀번호 암호화, JWT 세션을 맡아 구현했습니다.", category: "프로젝트", link: "" },
+  { date: "2026-10", title: "팀 프로젝트 Secure Commerce Platform — DB 모델링·쿠폰 설계, 회의 기록 담당", description: "회원·상품·장바구니·쿠폰·주문 데이터 구조와 쿠폰 사용 규칙 설계를 맡고, 팀 회의를 기록했습니다.", category: "프로젝트", link: "" },
   { date: "2026-10", title: "개인 포트폴리오 사이트 배포", description: "프로젝트 목록과 방명록을 MongoDB에 저장하는 포트폴리오를 만들었습니다.", category: "프로젝트", link: "https://portfolio-hojin-kappa.vercel.app" },
   { date: "2026-11", title: "권한(RBAC)·장바구니·주문 기능 구현", description: "9~11주차 내용을 실습 사이트에 합쳐 본인 글만 삭제, 본인 주문만 조회(IDOR 방지)를 적용했습니다.", category: "학습", link: "" },
 ];

@@ -39,7 +39,7 @@ export default async function AdminProfilePage({
           label="이번 학기에 한 것"
           defaultValue={p.about.thisSemester.map((i) => `${i.label} | ${i.text}`).join("\n")}
           rows={4}
-          hint="한 줄에 하나씩 '라벨 | 내용' 형식으로 적어주세요. 예) 팀 프로젝트 | 인증·보안 담당"
+          hint="한 줄에 하나씩 '라벨 | 내용' 형식으로 적어주세요. 예) 팀 프로젝트 | DB 모델링 담당"
         />
         <TextArea name="interests" label="관심 분야" defaultValue={p.about.interests.join("\n")} rows={3} hint="한 줄에 하나씩." />
       </Panel>
